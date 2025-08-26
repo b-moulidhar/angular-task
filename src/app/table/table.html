@@ -1,0 +1,54 @@
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Text 1</th>
+      <th>Text 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let row of rows">
+      <tr [ngClass]="{'selected-row': isSelected(row.id)}">
+        <td>
+
+          <button class="toggleButton" *ngIf="row.children?.length"
+                  (click)="toggleExpand(row.id); toggleSelect(row.id); $event.stopPropagation()">
+            {{ isExpanded(row.id) ? '-' : '+' }}
+          </button>
+
+          {{ row.id }}
+        </td>
+        <td>{{ row.text1 }}</td>
+        <td>{{ row.text2 }}</td>
+      </tr>
+
+      <ng-container *ngIf="isExpanded(row.id)">
+        <ng-container *ngTemplateOutlet="recursiveRows; context:{rows: row.children, level: 1}">
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </tbody>
+</table>
+
+<ng-template #recursiveRows let-rows="rows" let-level="level">
+  <ng-container *ngFor="let child of rows">
+    <tr [ngClass]="{'selected-row': isSelected(child.id)}">
+      <td [style.paddingLeft.px]="level * 20">
+
+        <button class="toggleButton" *ngIf="child.children?.length"
+                (click)="toggleExpand(child.id); toggleSelect(child.id); $event.stopPropagation()">
+          {{ isExpanded(child.id) ? '-' : '+' }}
+        </button>
+
+        {{ child.id }}
+      </td>
+      <td>{{ child.text1 }}</td>
+      <td>{{ child.text2 }}</td>
+    </tr>
+
+    <ng-container *ngIf="isExpanded(child.id)">
+      <ng-container *ngTemplateOutlet="recursiveRows; context:{rows: child.children, level: level+1}">
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-template>

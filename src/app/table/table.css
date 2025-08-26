@@ -1,0 +1,18 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.selected-row {
+  background-color: lightblue !important;
+}
+.toggleButton{
+    background-color: yellowgreen;
+    border-radius: 8px;
+}
